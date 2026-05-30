@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Jersey Cattle Bureau — Feeding the World, Sustaining the Planet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E9C8;
+    --gold-deep: #8B6914;
+    --ivory: #FAF8F2;
+    --cream: #F2EDE0;
+    --charcoal: #1C1A14;
+    --brown: #3D2B1F;
+    --warm-gray: #7A7260;
+    --mid-gray: #B5AE9F;
+    --white: #FFFFFF;
+    --green: #3B5E3A;
+    --green-light: #4E7A4D;
+    --sidebar-w: 260px;
+    --header-h: 70px;
+    --radius: 2px;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── SIDEBAR ───────────────────────────────────────────── */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--charcoal);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transition: transform var(--transition);
+  }
+  #sidebar .logo-area {
+    padding: 32px 24px 24px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  #sidebar .logo-badge {
+    width: 56px; height: 56px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+  }
+  #sidebar .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--white);
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+  }
+  #sidebar .logo-sub {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  #sidebar nav { flex: 1; padding: 12px 0; }
+  .nav-section-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 18px 24px 6px;
+    font-weight: 500;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 24px;
+    color: var(--mid-gray);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    text-decoration: none;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.06);
+    border-left-color: var(--gold);
+  }
+  .nav-item .icon { font-size: 15px; width: 18px; text-align: center; }
+  #sidebar .sidebar-footer {
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 11px;
+    color: var(--warm-gray);
+  }
+
+  /* ─── MAIN CONTENT ──────────────────────────────────────── */
+  #main {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh;
+    transition: margin-left var(--transition);
+  }
+
+  /* ─── TOP HEADER BAR ────────────────────────────────────── */
+  #topbar {
+    position: sticky; top: 0;
+    height: var(--header-h);
+    background: rgba(250,248,242,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.18);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 36px;
+  }
+  #topbar .breadcrumb {
+    font-size: 12px;
+    color: var(--warm-gray);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  #topbar .breadcrumb span { color: var(--gold-deep); font-weight: 500; }
+  #topbar .topbar-actions { display: flex; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: var(--radius); font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; }
+  .btn-primary { background: var(--gold); color: var(--charcoal); }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-outline { background: transparent; color: var(--gold-deep); border: 1px solid var(--gold); }
+  .btn-outline:hover { background: var(--gold); color: var(--charcoal); }
+  .btn-white { background: var(--white); color: var(--charcoal); }
+  .btn-white:hover { background: var(--ivory); }
+
+  /* ─── PAGES ─────────────────────────────────────────────── */
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── SECTION UTILITIES ─────────────────────────────────── */
+  .section { padding: 64px 48px; }
+  .section-sm { padding: 40px 48px; }
+  .section-lg { padding: 80px 48px; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 500;
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-title em { color: var(--gold-deep); font-style: italic; }
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--warm-gray);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 620px;
+    margin-bottom: 40px;
+  }
+  .gold-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    margin-bottom: 28px;
+    border-radius: 2px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    background: var(--gold-pale);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .label-tag {
+    display: inline-block;
+    font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--gold-deep);
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  /* ─── HERO ──────────────────────────────────────────────── */
+  .hero {
+    min-height: calc(100vh - var(--header-h));
+    position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(160deg, rgba(28,26,20,0.7) 0%, rgba(28,26,20,0.3) 50%, rgba(28,26,20,0.85) 100%),
+      url('https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=1800&q=80') center/cover no-repeat;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 64px 56px;
+    max-width: 800px;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.0;
+    margin-bottom: 28px;
+  }
+  .hero-title strong { font-weight: 700; color: var(--gold-light); display: block; }
+  .hero-desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 540px;
+    margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-stats {
+    position: absolute; right: 56px; bottom: 64px;
+    z-index: 2;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .stat-box {
+    text-align: right;
+    border-right: 2px solid var(--gold);
+    padding-right: 16px;
+  }
+  .stat-box .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px; font-weight: 600;
+    color: var(--white); line-height: 1;
+  }
+  .stat-box .stat-label {
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 28px; left: 56px;
+    z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.4);
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .scroll-arrow { width: 30px; height: 1px; background: rgba(255,255,255,0.3); }
+
+  /* ─── CARDS ─────────────────────────────────────────────── */
+  .card-grid { display: grid; gap: 24px; }
+  .card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .card-grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    background: var(--white);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(28,26,20,0.1); border-color: rgba(201,168,76,0.35); }
+  .card-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .card-body { padding: 24px; }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--charcoal); margin-bottom: 10px; }
+  .card-text { font-size: 14px; color: var(--warm-gray); line-height: 1.7; }
+  .card-footer { padding: 16px 24px; border-top: 1px solid var(--cream); display: flex; justify-content: space-between; align-items: center; }
+  .card-meta { font-size: 11px; color: var(--mid-gray); letter-spacing: 0.06em; text-transform: uppercase; }
+  .card-link { font-size: 12px; color: var(--gold-deep); font-weight: 500; text-decoration: none; letter-spacing: 0.05em; }
+  .card-link:hover { color: var(--gold); }
+
+  /* ─── IMAGE BANNER ──────────────────────────────────────── */
+  .img-banner {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ─── FEATURE STRIP ─────────────────────────────────────── */
+  .feature-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .feature-cell {
+    padding: 32px 24px;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    text-align: center;
+  }
+  .feature-cell:last-child { border-right: none; }
+  .feature-icon { font-size: 28px; margin-bottom: 10px; }
+  .feature-cell-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; }
+  .feature-cell-text { font-size: 12px; color: var(--warm-gray); line-height: 1.6; }
+
+  /* ─── GOLD BANNER ───────────────────────────────────────── */
+  .gold-banner {
+    background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 100%);
+    padding: 56px 48px;
+    color: var(--charcoal);
+  }
+  .gold-banner .section-title { color: var(--charcoal); }
+  .dark-banner {
+    background: var(--charcoal);
+    padding: 72px 48px;
+  }
+  .dark-banner .section-title { color: var(--white); }
+  .dark-banner .section-subtitle { color: var(--mid-gray); }
+  .green-banner {
+    background: var(--green);
+    padding: 56px 48px;
+  }
+  .green-banner .section-title { color: var(--white); }
+  .green-banner .section-subtitle { color: rgba(255,255,255,0.7); }
+
+  /* ─── SPLIT LAYOUT ──────────────────────────────────────── */
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 440px; }
+  .split-img { background-size: cover; background-position: center; }
+  .split-content { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; }
+
+  /* ─── TABLE ─────────────────────────────────────────────── */
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--charcoal); color: var(--gold); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 18px; text-align: left; font-weight: 500; }
+  td { padding: 13px 18px; font-size: 14px; color: var(--charcoal); border-bottom: 1px solid var(--cream); }
+  tr:hover td { background: var(--cream); }
+  .table-wrapper { background: var(--white); border-radius: 4px; overflow: hidden; border: 1px solid rgba(201,168,76,0.15); }
+
+  /* ─── ACCORDION ─────────────────────────────────────────── */
+  .accordion-item { border-bottom: 1px solid var(--cream); }
+  .accordion-head { padding: 18px 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--charcoal); }
+  .accordion-head:hover { color: var(--gold-deep); }
+  .accordion-icon { color: var(--gold); font-size: 20px; transition: transform 0.2s; }
+  .accordion-body { display: none; padding: 0 0 18px; font-size: 14px; color: var(--warm-gray); line-height: 1.8; }
+  .accordion-item.open .accordion-body { display: block; }
+  .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+
+  /* ─── FORM ──────────────────────────────────────────────── */
+  .form-group { margin-bottom: 20px; }
+  label { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 8px; font-weight: 500; }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--white);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: var(--radius);
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  textarea { resize: vertical; min-height: 120px; }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ─── BADGE ─────────────────────────────────────────────── */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .badge-gold { background: var(--gold-pale); color: var(--gold-deep); }
+  .badge-green { background: #d4edda; color: #2d6a30; }
+  .badge-blue { background: #d0e8f7; color: #1a5e8a; }
+
+  /* ─── TIMELINE ──────────────────────────────────────────── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  .timeline-item { position: relative; margin-bottom: 36px; }
+  .timeline-dot { position: absolute; left: -28px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid var(--ivory); }
+  .timeline-year { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; font-weight: 500; }
+  .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+  .timeline-text { font-size: 14px; color: var(--warm-gray); line-height: 1.7; }
+
+  /* ─── PERSON CARD ───────────────────────────────────────── */
+  .person-card { text-align: center; }
+  .person-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-pale), var(--gold));
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600;
+    color: var(--charcoal);
+  }
+  .person-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+  .person-role { font-size: 12px; color: var(--gold-deep); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  .person-bio { font-size: 13px; color: var(--warm-gray); line-height: 1.65; }
+
+  /* ─── COUNTRY FLAG CARD ──────────────────────────────────── */
+  .country-card {
+    background: var(--white);
+    border: 1px solid var(--cream);
+    border-radius: 4px;
+    padding: 20px;
+    display: flex; align-items: center; gap: 14px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .country-card:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .country-flag { font-size: 28px; }
+  .country-name { font-size: 14px; font-weight: 500; color: var(--charcoal); }
+  .country-members { font-size: 12px; color: var(--warm-gray); }
+
+  /* ─── PROGRESS BAR ──────────────────────────────────────── */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--charcoal); margin-bottom: 6px; }
+  .progress-bar { height: 6px; background: var(--cream); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold-light)); border-radius: 3px; transition: width 1s ease; }
+
+  /* ─── NEWS ITEM ─────────────────────────────────────────── */
+  .news-item { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--cream); }
+  .news-item:last-child { border-bottom: none; }
+  .news-date { min-width: 56px; text-align: center; }
+  .news-date .day { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: var(--gold-deep); line-height: 1; }
+  .news-date .month { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); }
+  .news-body .news-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 500; color: var(--charcoal); margin-bottom: 6px; cursor: pointer; }
+  .news-body .news-title:hover { color: var(--gold-deep); }
+  .news-body .news-excerpt { font-size: 13px; color: var(--warm-gray); line-height: 1.65; }
+
+  /* ─── QUOTE BLOCK ───────────────────────────────────────── */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 20px 28px;
+    background: var(--cream);
+    border-radius: 0 4px 4px 0;
+    margin: 28px 0;
+  }
+  .quote-text { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; font-weight: 400; color: var(--brown); line-height: 1.55; margin-bottom: 10px; }
+  .quote-author { font-size: 12px; color: var(--warm-gray); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ─── RESOURCE CARD ─────────────────────────────────────── */
+  .resource-card {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--cream);
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .resource-card:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(201,168,76,0.1); }
+  .resource-icon { font-size: 24px; min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--gold-pale); border-radius: 4px; }
+  .resource-title { font-size: 15px; font-weight: 500; color: var(--charcoal); margin-bottom: 4px; }
+  .resource-meta { font-size: 12px; color: var(--warm-gray); }
+
+  /* ─── EVENT CARD ─────────────────────────────────────────── */
+  .event-card {
+    background: var(--white);
+    border: 1px solid var(--cream);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+  }
+  .event-date-block {
+    min-width: 80px;
+    background: var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px 16px;
+    color: var(--charcoal);
+  }
+  .event-date-block .ev-day { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; line-height: 1; }
+  .event-date-block .ev-mon { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+  .event-info { padding: 20px 24px; flex: 1; }
+  .event-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+  .event-location { font-size: 12px; color: var(--warm-gray); margin-bottom: 8px; }
+  .event-tags { display: flex; gap: 6px; }
+
+  /* ─── MAP PLACEHOLDER ────────────────────────────────────── */
+  .map-placeholder {
+    width: 100%; height: 320px;
+    background: linear-gradient(135deg, #e8f0e8, #d0e0d0);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  /* ─── SCROLLBAR ─────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 3px; }
+
+  /* ─── MOBILE TOGGLE ─────────────────────────────────────── */
+  #menu-toggle {
+    display: none;
+    position: fixed; top: 16px; left: 16px; z-index: 300;
+    width: 40px; height: 40px;
+    background: var(--charcoal);
+    border-radius: 4px; border: none; cursor: pointer;
+    flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  }
+  #menu-toggle span { display: block; width: 20px; height: 2px; background: var(--gold); }
+
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    #menu-toggle { display: flex; }
+    .split { grid-template-columns: 1fr; }
+    .card-grid-3, .card-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .feature-strip { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { display: none; }
+    .section, .section-sm, .section-lg { padding: 40px 24px; }
+    #topbar { padding: 0 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .card-grid-3, .card-grid-4, .card-grid-2 { grid-template-columns: 1fr; }
+    .feature-strip { grid-template-columns: 1fr; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+    .hero-content { padding: 40px 24px; }
+  }
+
+  /* ─── Overlay for mobile ─────────────────────────────────── */
+  #overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 150;
+  }
+  #overlay.show { display: block; }
+
+  /* Announcement bar */
+  .announce-bar {
+    background: var(--gold);
+    padding: 10px 48px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+    letter-spacing: 0.04em;
+  }
+  .announce-bar a { color: var(--brown); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+  /* Number highlight */
+  .num-highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .num-label {
+    font-size: 13px;
+    color: var(--warm-gray);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .numbers-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+  /* Breadcrumb tracker */
+  #breadcrumb-text { font-family: 'Cormorant Garamond', serif; }
+
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+  <div class="logo-area">
+    <div class="logo-badge">WJ</div>
+    <div class="logo-text">World Jersey<br>Cattle Bureau</div>
+    <div class="logo-sub">Est. 1951 · Global Headquarters</div>
+  </div>
+  <nav>
+    <div class="nav-section-label">Main</div>
+    <a class="nav-item active" onclick="showPage('home')">
+      <span class="icon">🏠</span> Home
+    </a>
+    <a class="nav-item" onclick="showPage('about')">
+      <span class="icon">📜</span> About Us
+    </a>
+    <a class="nav-item" onclick="showPage('vision')">
+      <span class="icon">✨</span> Purpose & Vision
+    </a>
+    <a class="nav-item" onclick="showPage('history')">
+      <span class="icon">🕰️</span> Our History
+    </a>
+    <a class="nav-item" onclick="showPage('governance')">
+      <span class="icon">⚖️</span> Governance
+    </a>
+
+    <div class="nav-section-label">The Jersey Breed</div>
+    <a class="nav-item" onclick="showPage('breed')">
+      <span class="icon">🐄</span> Breed Profile
+    </a>
+    <a class="nav-item" onclick="showPage('genetics')">
+      <span class="icon">🧬</span> Genetics & Science
+    </a>
+    <a class="nav-item" onclick="showPage('sustainability')">
+      <span class="icon">🌿</span> Sustainability
+    </a>
+    <a class="nav-item" onclick="showPage('nutrition')">
+      <span class="icon">🥛</span> Nutrition & Milk
+    </a>
+    <a class="nav-item" onclick="showPage('research')">
+      <span class="icon">🔬</span> Research Hub
+    </a>
+
+    <div class="nav-section-label">Membership</div>
+    <a class="nav-item" onclick="showPage('membership')">
+      <span class="icon">🌍</span> Member Nations
+    </a>
+    <a class="nav-item" onclick="showPage('join')">
+      <span class="icon">➕</span> Become a Member
+    </a>
+    <a class="nav-item" onclick="showPage('directory')">
+      <span class="icon">📋</span> Member Directory
+    </a>
+
+    <div class="nav-section-label">Programmes</div>
+    <a class="nav-item" onclick="showPage('youth')">
+      <span class="icon">🎓</span> Youth Development
+    </a>
+    <a class="nav-item" onclick="showPage('advocacy')">
+      <span class="icon">📢</span> Advocacy
+    </a>
+    <a class="nav-item" onclick="showPage('awards')">
+      <span class="icon">🏆</span> Awards & Recognition
+    </a>
+    <a class="nav-item" onclick="showPage('shows')">
+      <span class="icon">🎪</span> Shows & Events
+    </a>
+
+    <div class="nav-section-label">Resources</div>
+    <a class="nav-item" onclick="showPage('news')">
+      <span class="icon">📰</span> News & Media
+    </a>
+    <a class="nav-item" onclick="showPage('publications')">
+      <span class="icon">📚</span> Publications
+    </a>
+    <a class="nav-item" onclick="showPage('gallery')">
+      <span class="icon">🖼️</span> Photo Gallery
+    </a>
+    <a class="nav-item" onclick="showPage('data')">
+      <span class="icon">📊</span> Statistics & Data
+    </a>
+    <a class="nav-item" onclick="showPage('contact')">
+      <span class="icon">✉️</span> Contact Us
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    © 2025 World Jersey Cattle Bureau<br>All rights reserved
+  </div>
+</aside>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Mobile Toggle -->
+<button id="menu-toggle" onclick="toggleSidebar()">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- Main -->
+<div id="main">
+  <div class="announce-bar">
+    🌟 World Jersey Conference 2025 — New Zealand · <a onclick="showPage('shows')">Register Now</a>
+  </div>
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="breadcrumb">World Jersey Cattle Bureau &nbsp;›&nbsp; <span id="breadcrumb-text">Home</span></div>
+    <div class="topbar-actions">
+      <button class="btn btn-outline" onclick="showPage('join')">Join Organisation</button>
+      <button class="btn btn-primary" onclick="showPage('contact')">Contact Us</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: HOME -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">World Jersey Cattle Bureau · Since 1951</div>
+        <h1 class="hero-title">
+          Feeding the World
+          <strong>Sustaining the Planet</strong>
+        </h1>
+        <p class="hero-desc">
+          The global voice for the Jersey breed — uniting breeders, scientists, and advocates across 40+ nations to promote the world's most efficient and sustainable dairy breed.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPage('breed')">Discover the Jersey Breed</button>
+          <button class="btn btn-white" onclick="showPage('about')">Learn More</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="num">40+</div><div class="stat-label">Member Nations</div></div>
+        <div class="stat-box"><div class="num">70+</div><div class="stat-label">Years of Service</div></div>
+        <div class="stat-box"><div class="num">3M+</div><div class="stat-label">Jersey Cattle Worldwide</div></div>
+      </div>
+      <div class="scroll-hint"><div class="scroll-arrow"></div>Scroll to explore</div>
+    </div>
+
+    <!-- Feature Strip -->
+    <div class="feature-strip">
+      <div class="feature-cell">
+        <div class="feature-icon">🐄</div>
+        <div class="feature-cell-title">Breed Excellence</div>
+        <div class="feature-cell-text">World's highest milk-to-bodyweight ratio</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">🌿</div>
+        <div class="feature-cell-title">Sustainability</div>
+        <div class="feature-cell-text">Lowest carbon footprint per kg of milk</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">🧬</div>
+        <div class="feature-cell-title">Genetic Innovation</div>
+        <div class="feature-cell-text">Cutting-edge genomic programmes globally</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">🎓</div>
+        <div class="feature-cell-title">Youth Development</div>
+        <div class="feature-cell-text">Inspiring the next generation of breeders</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">🌍</div>
+        <div class="feature-cell-title">Global Network</div>
+        <div class="feature-cell-text">Connected across 6 continents</div>
+      </div>
+    </div>
+
+    <!-- About Intro -->
+    <div class="section">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;">
+        <div>
+          <div class="tag">About the Organisation</div>
+          <h2 class="section-title">A Global Voice for<br><em>Jersey Cattle</em></h2>
+          <div class="gold-line"></div>
+          <p class="section-subtitle">The World Jersey Cattle Bureau is the international federation representing Jersey cattle breeders and associations across the globe. We promote the Jersey breed's unmatched efficiency, flavour of milk, and ability to thrive in diverse climates.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;">
+            <div><div class="num-highlight">1951</div><div class="num-label">Founded</div></div>
+            <div><div class="num-highlight">40+</div><div class="num-label">Countries</div></div>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('about')">Our Full Story</button>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=700&q=80" alt="Jersey Cattle" style="width:100%;height:400px;object-fit:cover;border-radius:4px;border:4px solid var(--gold-pale);">
+        </div>
+      </div>
+    </div>
+
+    <!-- Numbers Row -->
+    <div class="section-sm" style="background:var(--cream);">
+      <div class="numbers-row">
+        <div style="text-align:center;padding:20px;">
+          <div class="num-highlight">3M+</div>
+          <div class="num-label">Jersey Cattle Worldwide</div>
+        </div>
+        <div style="text-align:center;padding:20px;">
+          <div class="num-highlight">85%</div>
+          <div class="num-label">More Milk per Kg Body Weight</div>
+        </div>
+        <div style="text-align:center;padding:20px;">
+          <div class="num-highlight">24%</div>
+          <div class="num-label">Lower Carbon Footprint</div>
+        </div>
+        <div style="text-align:center;padding:20px;">
+          <div class="num-highlight">500+</div>
+          <div class="num-label">Research Publications</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Latest News -->
+    <div class="section">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;">
+        <div>
+          <div class="tag">Latest</div>
+          <h2 class="section-title">News &amp; <em>Announcements</em></h2>
+        </div>
+        <button class="btn btn-outline" onclick="showPage('news')">All News</button>
+      </div>
+      <div class="card-grid card-grid-3">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?w=600&q=80" alt="News" class="card-img">
+          <div class="card-body">
+            <span class="label-tag">Research</span>
+            <div class="card-title" style="margin-top:12px;">Jersey Genomics Programme Expands to 12 New Nations</div>
+            <div class="card-text">The global genomic evaluation programme for Jersey cattle has been extended to 12 additional member nations, improving genetic accuracy for breeders worldwide.</div>
+          </div>
+          <div class="card-footer"><span class="card-meta">14 Nov 2025</span><a class="card-link">Read More →</a></div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="News" class="card-img">
+          <div class="card-body">
+            <span class="label-tag">Events</span>
+            <div class="card-title" style="margin-top:12px;">World Jersey Conference 2025 Announced — New Zealand</div>
+            <div class="card-text">We are proud to announce that the triennial World Jersey Conference will be held in Christchurch, New Zealand in March 2025. Registration is now open.</div>
+          </div>
+          <div class="card-footer"><span class="card-meta">02 Oct 2025</span><a class="card-link">Read More →</a></div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600&q=80" alt="News" class="card-img">
+          <div class="card-body">
+            <span class="label-tag">Sustainability</span>
+            <div class="card-title" style="margin-top:12px;">New Study Confirms Jersey's Superior Climate Efficiency</div>
+            <div class="card-text">A landmark international study confirms Jersey cattle produce significantly less methane per litre of milk than any other major dairy breed.</div>
+          </div>
+          <div class="card-footer"><span class="card-meta">18 Sep 2025</span><a class="card-link">Read More →</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="gold-banner">
+      <div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;">
+        <div>
+          <h2 class="section-title" style="margin-bottom:12px;">Join Our Global Community</h2>
+          <p style="font-size:15px;color:var(--brown);max-width:560px;line-height:1.7;">Become part of the world's most prestigious Jersey cattle organisation. Connect with breeders, access research, and help shape the future of sustainable dairy farming.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <button class="btn btn-white" onclick="showPage('join')" style="white-space:nowrap;">Become a Member</button>
+          <button class="btn btn-outline" onclick="showPage('contact')" style="white-space:nowrap;border-color:var(--brown);color:var(--brown);">Contact Secretariat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Events -->
+    <div class="section">
+      <div class="tag">Calendar</div>
+      <h2 class="section-title" style="margin-bottom:32px;">Upcoming <em>Events</em></h2>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="event-card">
+          <div class="event-date-block"><div class="ev-day">14</div><div class="ev-mon">Mar</div></div>
+          <div class="event-info">
+            <div class="event-title">World Jersey Conference 2025</div>
+            <div class="event-location">📍 Christchurch, New Zealand</div>
+            <div class="event-tags"><span class="badge badge-gold">Conference</span><span class="badge badge-blue">International</span></div>
+          </div>
+          <div style="padding:20px;display:flex;align-items:center;"><button class="btn btn-primary" onclick="showPage('shows')">Register</button></div>
+        </div>
+        <div class="event-card">
+          <div class="event-date-block"><div class="ev-day">22</div><div class="ev-mon">May</div></div>
+          <div class="event-info">
+            <div class="event-title">European Jersey Breeders Symposium</div>
+            <div class="event-location">📍 Copenhagen, Denmark</div>
+            <div class="event-tags"><span class="badge badge-gold">Symposium</span><span class="badge badge-green">Europe</span></div>
+          </div>
+          <div style="padding:20px;display:flex;align-items:center;"><button class="btn btn-outline">Learn More</button></div>
+        </div>
+        <div class="event-card">
+          <div class="event-date-block"><div class="ev-day">08</div><div class="ev-mon">Aug</div></div>
+          <div class="event-info">
+            <div class="event-title">International Youth Jersey Judging Competition</div>
+            <div class="event-location">📍 Jersey Island, UK</div>
+            <div class="event-tags"><span class="badge badge-gold">Youth</span><span class="badge badge-blue">Competition</span></div>
+          </div>
+          <div style="padding:20px;display:flex;align-items:center;"><button class="btn btn-outline" onclick="showPage('youth')">Learn More</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: ABOUT -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-about" class="page">
+    <img src="https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=1800&q=80" alt="About" class="img-banner" style="height:380px;">
+    <div class="section">
+      <div class="tag">About Us</div>
+      <h2 class="section-title">Who We <em>Are</em></h2>
+      <div class="gold-line"></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:56px;">
+        <div>
+          <p style="font-size:16px;color:var(--warm-gray);line-height:1.85;margin-bottom:20px;">
+            The World Jersey Cattle Bureau (WJCB) is the international body representing Jersey cattle breeders, national associations, and industry stakeholders across more than 40 countries. Founded in 1951, the Bureau serves as the global authority on the Jersey breed — coordinating registrations, advancing genetic science, and championing the breed's extraordinary efficiency and sustainability.
+          </p>
+          <p style="font-size:15px;color:var(--warm-gray);line-height:1.85;margin-bottom:20px;">
+            Our member organisations span every inhabited continent — from the island of Jersey itself, where the breed originated, to dairy powerhouses in the Americas, Australasia, Europe, and emerging markets across Africa and Asia. Together, we represent the interests of hundreds of thousands of Jersey breeders.
+          </p>
+          <div class="quote-block">
+            <div class="quote-text">"The Jersey is not just a breed — it is a movement toward a more sustainable and efficient global dairy industry."</div>
+            <div class="quote-author">— WJCB President, World Jersey Conference</div>
+          </div>
+          <p style="font-size:15px;color:var(--warm-gray);line-height:1.85;">
+            We publish research, facilitate international genetic exchange, organise world-class events, and deliver programmes that inspire the next generation of dairy farmers. The Bureau operates as a not-for-profit organisation governed by its member nations.
+          </p>
+        </div>
+        <div>
+          <div style="background:var(--cream);padding:28px;border-radius:4px;border:1px solid var(--gold-pale);margin-bottom:20px;">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:16px;">Quick Facts</h3>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;">
+              <div style="display:flex;gap:8px;"><span style="color:var(--gold);font-weight:600;">📅</span> <div><strong>Founded:</strong> 1951</div></div>
+              <div style="display:flex;gap:8px;"><span style="color:var(--gold);font-weight:600;">🌍</span> <div><strong>Members:</strong> 40+ Nations</div></div>
+              <div style="display:flex;gap:8px;"><span style="color:var(--gold);font-weight:600;">🏛️</span> <div><strong>Status:</strong> International Non-Profit</div></div>
+              <div style="display:flex;gap:8px;"><span style="color:var(--gold);font-weight:600;">📍</span> <div><strong>Secretariat:</strong> Jersey, Channel Islands</div></div>
+              <div style="display:flex;gap:8px;"><span style="color:var(--gold);font-weight:600;">🔄</span> <div><strong>Conference Cycle:</strong> Triennial</div></div>
+              <div style="display:flex;gap:8px;"><span style="color:var(--gold);font-weight:600;">🏆</span> <div><strong>Awards:</strong> Annual Global Excellence</div></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;" onclick="showPage('governance')">Governance Structure</button>
+          <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="showPage('history')">Our History</button>
+        </div>
+      </div>
+    </div>
+    <!-- Mission Values -->
+    <div class="section-sm" style="background:var(--charcoal);">
+      <h2 class="section-title" style="color:var(--white);text-align:center;margin-bottom:40px;">Our Core <em style="color:var(--gold-light);">Values</em></h2>
+      <div class="card-grid card-grid-4">
+        <div style="text-align:center;padding:28px;background:rgba(255,255,255,0.04);border-radius:4px;border:1px solid rgba(201,168,76,0.1);">
+          <div style="font-size:36px;margin-bottom:14px;">🌿</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-bottom:8px;">Sustainability</div>
+          <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Championing environmentally responsible dairy production for future generations.</div>
+        </div>
+        <div style="text-align:center;padding:28px;background:rgba(255,255,255,0.04);border-radius:4px;border:1px solid rgba(201,168,76,0.1);">
+          <div style="font-size:36px;margin-bottom:14px;">🔬</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-bottom:8px;">Science</div>
+          <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Evidence-based decisions grounded in rigorous research and genetic science.</div>
+        </div>
+        <div style="text-align:center;padding:28px;background:rgba(255,255,255,0.04);border-radius:4px;border:1px solid rgba(201,168,76,0.1);">
+          <div style="font-size:36px;margin-bottom:14px;">🤝</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-bottom:8px;">Collaboration</div>
+          <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Global partnerships that connect breeders, researchers, and industry leaders.</div>
+        </div>
+        <div style="text-align:center;padding:28px;background:rgba(255,255,255,0.04);border-radius:4px;border:1px solid rgba(201,168,76,0.1);">
+          <div style="font-size:36px;margin-bottom:14px;">🎓</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-bottom:8px;">Education</div>
+          <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Empowering youth and breeders with knowledge and skills for the future.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: VISION -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-vision" class="page">
+    <div style="background:linear-gradient(135deg,var(--charcoal),var(--brown));padding:80px 56px;color:white;">
+      <div class="tag" style="background:rgba(201,168,76,0.2);color:var(--gold-light);">Purpose & Vision</div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,72px);font-weight:300;line-height:1.1;margin-bottom:20px;">Jerseys — Feeding the World<br><em style="color:var(--gold-light);">and Sustaining the Planet</em></h1>
+      <p style="font-size:17px;color:rgba(255,255,255,0.7);max-width:580px;line-height:1.8;">Our vision is bold. Our purpose is clear. The Jersey breed represents the future of sustainable, efficient, and nutritious dairy production worldwide.</p>
+    </div>
+    <div class="section">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-bottom:56px;">
+        <div style="padding:36px;background:var(--white);border:2px solid var(--gold);border-radius:4px;">
+          <div style="font-size:36px;margin-bottom:16px;">🎯</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:12px;color:var(--gold-deep);">PURPOSE</h3>
+          <p style="font-size:15px;color:var(--warm-gray);line-height:1.75;">To promote and develop the Jersey breed across all member nations, ensuring the highest standards of breeding, performance, and welfare while maximising the breed's global impact.</p>
+        </div>
+        <div style="padding:36px;background:var(--charcoal);border:2px solid var(--gold);border-radius:4px;">
+          <div style="font-size:36px;margin-bottom:16px;">🌟</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:12px;color:var(--gold);">VISION</h3>
+          <p style="font-size:15px;color:var(--mid-gray);line-height:1.75;">Jerseys feeding the world and sustaining the planet — a future where the most efficient dairy breed is recognised globally as the solution to sustainable food production.</p>
+        </div>
+        <div style="padding:36px;background:var(--white);border:1px solid var(--cream);border-radius:4px;">
+          <div style="font-size:36px;margin-bottom:16px;">📋</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:12px;color:var(--green);">MISSION</h3>
+          <p style="font-size:15px;color:var(--warm-gray);line-height:1.75;">To be the trusted global authority for Jersey cattle, delivering programmes that advance genetics, sustainability, youth engagement, advocacy, and international collaboration.</p>
+        </div>
+      </div>
+      <div class="gold-line"></div>
+      <h2 class="section-title" style="margin-bottom:32px;">Our Strategic <em>Objectives</em></h2>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div class="accordion-item open">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            <span>🤝 Advisory, Coordinating &amp; Supporting the Membership</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-body">Providing leadership, guidance, and practical support to all member national associations and federations. This includes capacity building, governance assistance, strategic planning support, and acting as a central coordination point for global Jersey initiatives. We facilitate regular communication between member bodies and ensure that smaller national associations benefit from the global network's expertise and resources.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            <span>📡 Communication and Sharing of Ideas &amp; Innovations</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-body">Maintaining robust communication channels across our global membership, including our newsletter, website, social media platforms, and the triennial World Jersey Conference. We facilitate the rapid exchange of innovations in breeding, management, nutrition, technology, and sustainability, ensuring that best practice is shared across borders and that all members stay informed of developments relevant to the Jersey breed.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            <span>🔬 Collation of Scientific Data to Support Promotion and Advocacy</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-body">Building and maintaining a comprehensive global database of scientific evidence supporting the Jersey breed's unique attributes — including efficiency, sustainability, nutritional quality, adaptability, and profitability. This evidence base underpins our advocacy work and is made available to members, researchers, policymakers, and the public through our publications, research hub, and media releases.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            <span>📢 Industry Representation</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-body">Acting as the authoritative international voice for the Jersey breed in global dairy forums, policy discussions, and industry bodies. We engage with FAO, IDF, and other international organisations to ensure the Jersey breed and its unique sustainability credentials are recognised in global agriculture policy. We champion the interests of Jersey breeders at national and international level.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            <span>🎓 Youth Development</span>
+            <span class="accordion-icon">+</span>
+          </div>
+          <div class="accordion-body">Investing in the next generation of Jersey enthusiasts and dairy industry professionals through our international youth programmes, judging competitions, educational scholarships, and exchange opportunities. Youth development is central to the long-term health of the Jersey breed and the global dairy industry. Our flagship International Youth Judging competition brings together young breeders from across the globe.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: HISTORY -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-history" class="page">
+    <div class="section-lg" style="background:var(--cream);">
+      <div class="tag">Heritage</div>
+      <h2 class="section-title">Our <em>History</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle">From a small island off the coast of France to a global movement — the story of the World Jersey Cattle Bureau spans over seven decades of dedication to the world's most beloved dairy breed.</p>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">Circa 1700s</div><div class="timeline-title">Origins on the Island of Jersey</div><div class="timeline-text">The Jersey breed is developed on the island of Jersey through careful selective breeding. A law in 1789 prohibits the importation of foreign cattle to preserve breed purity — the foundation of the modern Jersey.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1833</div><div class="timeline-title">Royal Jersey Agricultural & Horticultural Society</div><div class="timeline-text">The RJAHS is established and begins maintaining the first herd book for Jersey cattle, creating the formal breed record that would become a global model.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1868</div><div class="timeline-title">American Jersey Cattle Association Founded</div><div class="timeline-text">The breed's international expansion accelerates as the AJCA is founded in the United States — one of the first dedicated Jersey organisations outside the island of origin.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1951</div><div class="timeline-title">World Jersey Cattle Bureau Established</div><div class="timeline-text">National Jersey associations from multiple countries unite to form the World Jersey Cattle Bureau, creating a formal international body to coordinate global Jersey promotion and development.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1970s–1990s</div><div class="timeline-title">Global Expansion &amp; Genomic Revolution</div><div class="timeline-text">Jersey cattle populations expand dramatically across Australasia, Africa, and South America. The Bureau coordinates international genetic evaluation programmes as the genomic revolution transforms cattle breeding.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2000s</div><div class="timeline-title">Sustainability Leadership</div><div class="timeline-text">Scientific evidence confirms Jersey cattle's superior environmental efficiency. The Bureau champions the breed as the sustainable choice for the 21st century dairy industry.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2025</div><div class="timeline-title">World Jersey Conference — New Zealand</div><div class="timeline-text">40+ member nations gather in Christchurch for the triennial World Jersey Conference, setting the agenda for Jersey cattle development through the decade ahead.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: GOVERNANCE -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-governance" class="page">
+    <div class="section">
+      <div class="tag">Structure</div>
+      <h2 class="section-title">Governance &amp; <em>Leadership</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle">The World Jersey Cattle Bureau is governed by elected representatives from member nations, operating under a transparent constitution adopted and reviewed by the General Assembly.</p>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:28px;">Executive Committee</h3>
+      <div class="card-grid card-grid-4" style="margin-bottom:48px;">
+        <div class="card"><div class="card-body person-card"><div class="person-avatar">JR</div><div class="person-name">James Robertson</div><div class="person-role">President</div><div class="person-bio">New Zealand. Former NZJA President. 30 years of Jersey breeding leadership.</div></div></div>
+        <div class="card"><div class="card-body person-card"><div class="person-avatar">MW</div><div class="person-name">Marie Dupont</div><div class="person-role">Vice President</div><div class="person-bio">France. European Federation Representative. Agricultural scientist and breeder.</div></div></div>
+        <div class="card"><div class="card-body person-card"><div class="person-avatar">KM</div><div class="person-name">Karen Mitchell</div><div class="person-role">Secretary General</div><div class="person-bio">UK. Based in Jersey, Channel Islands. Oversees Bureau operations globally.</div></div></div>
+        <div class="card"><div class="card-body person-card"><div class="person-avatar">SA</div><div class="person-name">Samuel Andersen</div><div class="person-role">Treasurer</div><div class="person-bio">Denmark. Chartered accountant and dairy industry executive. Nordic representative.</div></div></div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Committee Member</th><th>Country</th><th>Role</th><th>Term Expires</th></tr></thead>
+          <tbody>
+            <tr><td>James Robertson</td><td>🇳🇿 New Zealand</td><td>President</td><td>2026</td></tr>
+            <tr><td>Marie Dupont</td><td>🇫🇷 France</td><td>Vice President</td><td>2026</td></tr>
+            <tr><td>Karen Mitchell</td><td>🇬🇧 United Kingdom</td><td>Secretary General</td><td>2027</td></tr>
+            <tr><td>Samuel Andersen</td><td>🇩🇰 Denmark</td><td>Treasurer</td><td>2026</td></tr>
+            <tr><td>Linda Ferreira</td><td>🇧🇷 Brazil</td><td>Committee Member</td><td>2027</td></tr>
+            <tr><td>Thomas O'Brien</td><td>🇮🇪 Ireland</td><td>Committee Member</td><td>2026</td></tr>
+            <tr><td>Priya Sharma</td><td>🇮🇳 India</td><td>Committee Member</td><td>2027</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: BREED -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-breed" class="page">
+    <div class="hero" style="min-height:400px;">
+      <div class="hero-bg" style="background-image:linear-gradient(160deg,rgba(28,26,20,0.65) 0%,rgba(28,26,20,0.2) 60%),url('https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=1800&q=80');"></div>
+      <div class="hero-content" style="padding:56px;">
+        <div class="hero-eyebrow">The Jersey Breed</div>
+        <h1 class="hero-title" style="font-size:clamp(36px,4vw,64px);">The World's Most <strong>Efficient Dairy Breed</strong></h1>
+        <p class="hero-desc">A breed of unrivalled beauty, adaptability, and performance — the Jersey stands apart in every measure that matters.</p>
+      </div>
+    </div>
+    <div class="feature-strip" style="grid-template-columns:repeat(4,1fr);">
+      <div class="feature-cell"><div class="feature-icon">🥇</div><div class="feature-cell-title">Highest Milk Fat %</div><div class="feature-cell-text">Avg 5.2% butterfat — highest of all major dairy breeds</div></div>
+      <div class="feature-cell"><div class="feature-icon">⚡</div><div class="feature-cell-title">Feed Efficiency</div><div class="feature-cell-text">85% more milk per kg of body weight vs Holsteins</div></div>
+      <div class="feature-cell"><div class="feature-icon">🌡️</div><div class="feature-cell-title">Heat Tolerance</div><div class="feature-cell-text">Superior adaptation to tropical and sub-tropical climates</div></div>
+      <div class="feature-cell"><div class="feature-icon">❤️</div><div class="feature-cell-title">Longevity</div><div class="feature-cell-text">Excellent productive lifespan and disease resistance</div></div>
+    </div>
+    <div class="section">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+        <div>
+          <div class="tag">Breed Profile</div>
+          <h2 class="section-title">What Makes the Jersey <em>Special?</em></h2>
+          <div class="gold-line"></div>
+          <p style="font-size:15px;color:var(--warm-gray);line-height:1.8;margin-bottom:16px;">Originating from the Island of Jersey in the English Channel, the Jersey is the oldest and purest of all modern dairy breeds. Compact in size but extraordinary in output, Jerseys are renowned for producing milk with the highest natural fat and protein content of any breed — making them the preferred choice for cheesemakers, butter producers, and premium dairy brands worldwide.</p>
+          <p style="font-size:15px;color:var(--warm-gray);line-height:1.8;margin-bottom:28px;">Their small size (typically 400–450 kg) means less feed, less land, and a significantly smaller environmental footprint per unit of milk solids produced. In an era of growing concern about agricultural sustainability, the Jersey stands as nature's answer to efficient food production.</p>
+          <div class="progress-wrap"><div class="progress-label"><span>Milk Fat Content</span><span>5.2%</span></div><div class="progress-bar"><div class="progress-fill" style="width:88%;"></div></div></div>
+          <div class="progress-wrap"><div class="progress-label"><span>Milk Protein Content</span><span>3.8%</span></div><div class="progress-bar"><div class="progress-fill" style="width:78%;"></div></div></div>
+          <div class="progress-wrap"><div class="progress-label"><span>Feed Efficiency Index</span><span>95/100</span></div><div class="progress-bar"><div class="progress-fill" style="width:95%;"></div></div></div>
+          <div class="progress-wrap"><div class="progress-label"><span>Sustainability Score</span><span>92/100</span></div><div class="progress-bar"><div class="progress-fill" style="width:92%;"></div></div></div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=700&q=80" alt="Jersey Cow" style="width:100%;height:350px;object-fit:cover;border-radius:4px;margin-bottom:20px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:var(--cream);padding:18px;border-radius:4px;text-align:center;"><div class="num-highlight" style="font-size:36px;">400kg</div><div class="num-label">Average Body Weight</div></div>
+            <div style="background:var(--cream);padding:18px;border-radius:4px;text-align:center;"><div class="num-highlight" style="font-size:36px;">6,000L</div><div class="num-label">Average Annual Yield</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: GENETICS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-genetics" class="page">
+    <div class="section" style="background:var(--charcoal);">
+      <div class="tag" style="background:rgba(201,168,76,0.15);color:var(--gold-light);">Science</div>
+      <h2 class="section-title" style="color:var(--white);">Genetics &amp; <em style="color:var(--gold-light);">Science</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle" style="color:var(--mid-gray);">The Jersey breed benefits from world-class genetic evaluation programmes, international semen exchange, and cutting-edge genomic selection that keeps the breed at the forefront of dairy science.</p>
+      <div class="card-grid card-grid-3">
+        <div style="background:rgba(255,255,255,0.06);padding:28px;border-radius:4px;border:1px solid rgba(201,168,76,0.15);">
+          <div style="font-size:32px;margin-bottom:14px;">🧬</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:10px;">Genomic Evaluation</h3>
+          <p style="font-size:14px;color:var(--mid-gray);line-height:1.7;">International genomic reference populations for the Jersey breed, enabling highly accurate breeding value estimates from early age. The WJCB coordinates cross-country genomic data sharing.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);padding:28px;border-radius:4px;border:1px solid rgba(201,168,76,0.15);">
+          <div style="font-size:32px;margin-bottom:14px;">🌡️</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:10px;">Climate Adaptation Research</h3>
+          <p style="font-size:14px;color:var(--mid-gray);line-height:1.7;">Ongoing research into the genetic basis of Jersey cattle's superior heat tolerance — identifying markers that predict performance in tropical environments to accelerate adaptation breeding.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);padding:28px;border-radius:4px;border:1px solid rgba(201,168,76,0.15);">
+          <div style="font-size:32px;margin-bottom:14px;">💉</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:10px;">International Semen Exchange</h3>
+          <p style="font-size:14px;color:var(--mid-gray);line-height:1.7;">Facilitation of cross-border genetic exchange between member nations, expanding access to elite genetics and maintaining genetic diversity within the global Jersey population.</p>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:28px;">Global Genomic Programme Participants</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Country</th><th>Reference Population</th><th>Animals Genotyped</th><th>Programme Start</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>🇺🇸 United States</td><td>AJCA-NAB</td><td>450,000+</td><td>2010</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>🇳🇿 New Zealand</td><td>LIC / CRV</td><td>320,000+</td><td>2012</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>🇩🇰 Denmark</td><td>Nordic Cattle</td><td>180,000+</td><td>2011</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>🇦🇺 Australia</td><td>DataGene</td><td>210,000+</td><td>2013</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>🇨🇦 Canada</td><td>CDN</td><td>95,000+</td><td>2014</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>🇮🇪 Ireland</td><td>ICBF</td><td>78,000+</td><td>2015</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>🇬🇧 United Kingdom</td><td>AHDB</td><td>62,000+</td><td>2016</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>🇧🇷 Brazil</td><td>ABCJ</td><td>45,000+</td><td>2018</td><td><span class="badge badge-blue">Expanding</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: SUSTAINABILITY -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-sustainability" class="page">
+    <div class="split">
+      <div class="split-img" style="background-image:url('https://images.unsplash.com/photo-1464820453369-31d2c0b651af?w=800&q=80');min-height:400px;"></div>
+      <div class="split-content" style="background:var(--green);">
+        <div class="tag" style="background:rgba(255,255,255,0.15);color:white;">Sustainability</div>
+        <h2 class="section-title" style="color:white;">Nature's Most <em style="color:var(--gold-light);">Sustainable</em> Dairy Breed</h2>
+        <p style="font-size:15px;color:rgba(255,255,255,0.75);line-height:1.8;">The Jersey breed produces more milk solids per unit of feed consumed, per litre of water used, and per kilogram of greenhouse gas emitted than any other major dairy breed. This isn't just good for breeders — it's good for the planet.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;">
+          <div style="background:rgba(255,255,255,0.1);padding:20px;border-radius:4px;text-align:center;"><div class="num-highlight" style="font-size:40px;color:white;">24%</div><div style="font-size:12px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:.08em;">Lower GHG per kg milk solids</div></div>
+          <div style="background:rgba(255,255,255,0.1);padding:20px;border-radius:4px;text-align:center;"><div class="num-highlight" style="font-size:40px;color:white;">32%</div><div style="font-size:12px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:.08em;">Less water per litre of milk</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="tag">Environmental Impact</div>
+      <h2 class="section-title">The Sustainability <em>Case</em></h2>
+      <div class="gold-line"></div>
+      <div class="card-grid card-grid-3">
+        <div class="card"><div class="card-body"><div style="font-size:28px;margin-bottom:12px;">🌎</div><div class="card-title">Carbon Footprint</div><div class="card-text">Jersey cattle emit significantly less methane per kg of milk fat and protein than larger breeds. Independent studies across New Zealand, USA, and Europe consistently confirm a 20-30% advantage.</div></div></div>
+        <div class="card"><div class="card-body"><div style="font-size:28px;margin-bottom:12px;">💧</div><div class="card-title">Water Efficiency</div><div class="card-text">Smaller body size and higher feed conversion efficiency means Jersey cows require substantially less water per unit of milk produced — critical in water-stressed regions.</div></div></div>
+        <div class="card"><div class="card-body"><div style="font-size:28px;margin-bottom:12px;">🌾</div><div class="card-title">Land Use</div><div class="card-text">Producing the same volume of milk solids, a Jersey herd requires significantly less land than other breeds — freeing agricultural land for other food production or conservation.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: NUTRITION -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-nutrition" class="page">
+    <div class="section" style="background:var(--cream);">
+      <div class="tag">Nutrition</div>
+      <h2 class="section-title">Jersey Milk &amp; <em>Nutrition</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle">Jersey milk is widely regarded as the world's most nutritious and flavourful dairy milk — naturally rich in fat, protein, calcium, and essential vitamins that make it the premium choice for consumers and food producers.</p>
+      <div class="card-grid card-grid-4" style="margin-bottom:40px;">
+        <div style="text-align:center;background:var(--white);padding:28px;border-radius:4px;border:1px solid var(--gold-pale);"><div class="num-highlight">5.2%</div><div class="num-label">Butterfat</div></div>
+        <div style="text-align:center;background:var(--white);padding:28px;border-radius:4px;border:1px solid var(--gold-pale);"><div class="num-highlight">3.8%</div><div class="num-label">Protein</div></div>
+        <div style="text-align:center;background:var(--white);padding:28px;border-radius:4px;border:1px solid var(--gold-pale);"><div class="num-highlight">A2A2</div><div class="num-label">Beta-Casein Genetics</div></div>
+        <div style="text-align:center;background:var(--white);padding:28px;border-radius:4px;border:1px solid var(--gold-pale);"><div class="num-highlight">+18%</div><div class="num-label">More Calcium vs Average</div></div>
+      </div>
+      <div class="split" style="background:var(--white);border-radius:4px;overflow:hidden;border:1px solid var(--cream);">
+        <div class="split-content" style="background:var(--white);">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:16px;">A2A2 Beta-Casein Advantage</h3>
+          <p style="font-size:14px;color:var(--warm-gray);line-height:1.8;margin-bottom:16px;">Jersey cattle have the highest natural prevalence of the A2A2 beta-casein gene of any major dairy breed. Emerging research suggests A2 milk may be more easily digestible for some consumers. This genetic advantage is increasingly valued by premium dairy processors and health-conscious consumers worldwide.</p>
+          <button class="btn btn-primary" onclick="showPage('research')">View Research</button>
+        </div>
+        <div class="split-img" style="background-image:url('https://images.unsplash.com/photo-1563636619-e9143da7973b?w=700&q=80');min-height:300px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: RESEARCH -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-research" class="page">
+    <div class="section">
+      <div class="tag">Research Hub</div>
+      <h2 class="section-title">Scientific Research &amp; <em>Publications</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle">The WJCB curates and commissions research across genetics, sustainability, nutrition, and breed management. Our research hub provides members and the public with access to peer-reviewed science supporting the Jersey breed.</p>
+      <div class="card-grid card-grid-2" style="margin-bottom:40px;">
+        <div class="resource-card"><div class="resource-icon">📄</div><div><div class="resource-title">Efficiency of Jersey vs Holstein: A Meta-Analysis (2024)</div><div class="resource-meta">Journal of Dairy Science · 2024 · Peer Reviewed</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📄</div><div><div class="resource-title">GHG Emissions per kg Milk Solids — Breed Comparison Study</div><div class="resource-meta">Environmental Science & Policy · 2023 · Peer Reviewed</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📄</div><div><div class="resource-title">Genomic Selection Accuracy in International Jersey Populations</div><div class="resource-meta">Genetics Selection Evolution · 2024 · Peer Reviewed</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📄</div><div><div class="resource-title">A2 Beta-Casein: Prevalence in Jersey Breed Globally</div><div class="resource-meta">International Dairy Journal · 2023 · Peer Reviewed</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📄</div><div><div class="resource-title">Jersey Cattle Performance in Sub-Saharan Africa</div><div class="resource-meta">Livestock Science · 2024 · Peer Reviewed</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📄</div><div><div class="resource-title">Heat Stress Resistance: Genetic Markers in Jersey Cattle</div><div class="resource-meta">Animal Genetics · 2023 · Peer Reviewed</div></div></div>
+      </div>
+      <button class="btn btn-primary" onclick="showPage('publications')">All Publications</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: MEMBERSHIP -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-membership" class="page">
+    <div class="section" style="background:var(--cream);">
+      <div class="tag">Members</div>
+      <h2 class="section-title">Our Member <em>Nations</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle">The World Jersey Cattle Bureau represents national organisations across 40+ countries. Each member nation has full voting rights at the General Assembly and access to all WJCB programmes.</p>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:20px;color:var(--gold-deep);">Americas</h3>
+      <div class="card-grid card-grid-4" style="margin-bottom:32px;">
+        <div class="country-card"><div class="country-flag">🇺🇸</div><div><div class="country-name">United States</div><div class="country-members">American Jersey Cattle Assoc.</div></div></div>
+        <div class="country-card"><div class="country-flag">🇨🇦</div><div><div class="country-name">Canada</div><div class="country-members">Jersey Canada</div></div></div>
+        <div class="country-card"><div class="country-flag">🇧🇷</div><div><div class="country-name">Brazil</div><div class="country-members">ABCJ</div></div></div>
+        <div class="country-card"><div class="country-flag">🇨🇱</div><div><div class="country-name">Chile</div><div class="country-members">Asociación Jerseys de Chile</div></div></div>
+      </div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:20px;color:var(--gold-deep);">Europe</h3>
+      <div class="card-grid card-grid-4" style="margin-bottom:32px;">
+        <div class="country-card"><div class="country-flag">🇬🇧</div><div><div class="country-name">United Kingdom</div><div class="country-members">Jersey Cattle Society of the UK</div></div></div>
+        <div class="country-card"><div class="country-flag">🇩🇰</div><div><div class="country-name">Denmark</div><div class="country-members">Danish Jersey</div></div></div>
+        <div class="country-card"><div class="country-flag">🇮🇪</div><div><div class="country-name">Ireland</div><div class="country-members">Jersey Cattle Society Ireland</div></div></div>
+        <div class="country-card"><div class="country-flag">🇫🇷</div><div><div class="country-name">France</div><div class="country-members">Race Jersey France</div></div></div>
+      </div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:20px;color:var(--gold-deep);">Australasia & Asia</h3>
+      <div class="card-grid card-grid-4" style="margin-bottom:32px;">
+        <div class="country-card"><div class="country-flag">🇳🇿</div><div><div class="country-name">New Zealand</div><div class="country-members">NZ Jersey Association</div></div></div>
+        <div class="country-card"><div class="country-flag">🇦🇺</div><div><div class="country-name">Australia</div><div class="country-members">Jersey Australia</div></div></div>
+        <div class="country-card"><div class="country-flag">🇯🇵</div><div><div class="country-name">Japan</div><div class="country-members">Japan Jersey Association</div></div></div>
+        <div class="country-card"><div class="country-flag">🇮🇳</div><div><div class="country-name">India</div><div class="country-members">All India Jersey Assoc.</div></div></div>
+      </div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:20px;color:var(--gold-deep);">Africa</h3>
+      <div class="card-grid card-grid-4">
+        <div class="country-card"><div class="country-flag">🇿🇦</div><div><div class="country-name">South Africa</div><div class="country-members">SA Jersey Breeders Society</div></div></div>
+        <div class="country-card"><div class="country-flag">🇰🇪</div><div><div class="country-name">Kenya</div><div class="country-members">Kenya Jersey Association</div></div></div>
+        <div class="country-card"><div class="country-flag">🇿🇼</div><div><div class="country-name">Zimbabwe</div><div class="country-members">Zimbabwe Jersey Society</div></div></div>
+        <div class="country-card"><div class="country-flag">🇷🇼</div><div><div class="country-name">Rwanda</div><div class="country-members">Rwanda Dairy Breeders Assoc.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: JOIN -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-join" class="page">
+    <div class="section" style="background:var(--charcoal);">
+      <div class="tag" style="background:rgba(201,168,76,0.15);color:var(--gold-light);">Membership</div>
+      <h2 class="section-title" style="color:var(--white);">Become a <em style="color:var(--gold-light);">Member Nation</em></h2>
+      <div class="gold-line"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;">
+        <div>
+          <p style="font-size:15px;color:var(--mid-gray);line-height:1.85;margin-bottom:28px;">Joining the World Jersey Cattle Bureau connects your national association to the global Jersey community, giving you access to world-class genetic resources, research, events, and advocacy support.</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:20px;">Member Benefits</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;color:var(--mid-gray);font-size:14px;"><span style="color:var(--gold);font-size:18px;line-height:1;">✓</span> Voting rights at the General Assembly</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;color:var(--mid-gray);font-size:14px;"><span style="color:var(--gold);font-size:18px;line-height:1;">✓</span> Access to international genomic evaluation</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;color:var(--mid-gray);font-size:14px;"><span style="color:var(--gold);font-size:18px;line-height:1;">✓</span> Participation in youth programmes and competitions</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;color:var(--mid-gray);font-size:14px;"><span style="color:var(--gold);font-size:18px;line-height:1;">✓</span> Access to the WJCB publication and research library</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;color:var(--mid-gray);font-size:14px;"><span style="color:var(--gold);font-size:18px;line-height:1;">✓</span> Representation at international dairy forums</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;color:var(--mid-gray);font-size:14px;"><span style="color:var(--gold);font-size:18px;line-height:1;">✓</span> Listing on the WJCB global member directory</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;color:var(--mid-gray);font-size:14px;"><span style="color:var(--gold);font-size:18px;line-height:1;">✓</span> Invitations to the triennial World Jersey Conference</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);padding:36px;border-radius:4px;border:1px solid rgba(201,168,76,0.2);">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:24px;">Membership Enquiry</h3>
+          <div class="form-group"><label style="color:var(--mid-gray);">Organisation Name</label><input type="text" placeholder="National Jersey Association"></div>
+          <div class="form-group"><label style="color:var(--mid-gray);">Country</label><input type="text" placeholder="Country"></div>
+          <div class="form-grid-2">
+            <div class="form-group"><label style="color:var(--mid-gray);">Contact Name</label><input type="text" placeholder="Full Name"></div>
+            <div class="form-group"><label style="color:var(--mid-gray);">Role/Title</label><input type="text" placeholder="President / Secretary"></div>
+          </div>
+          <div class="form-group"><label style="color:var(--mid-gray);">Email Address</label><input type="email" placeholder="email@yourorganisation.org"></div>
+          <div class="form-group"><label style="color:var(--mid-gray);">Message</label><textarea placeholder="Tell us about your organisation and Jersey cattle population..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;">Submit Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: DIRECTORY -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-directory" class="page">
+    <div class="section">
+      <div class="tag">Directory</div>
+      <h2 class="section-title">Member <em>Directory</em></h2>
+      <div class="gold-line"></div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Organisation</th><th>Country</th><th>Contact</th><th>Website</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>American Jersey Cattle Association</td><td>🇺🇸 USA</td><td>info@usjersey.com</td><td>usjersey.com</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>NZ Jersey Association</td><td>🇳🇿 New Zealand</td><td>nzja@jersey.co.nz</td><td>jersey.co.nz</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>Jersey Australia</td><td>🇦🇺 Australia</td><td>admin@jerseyaustralia.com.au</td><td>jerseyaustralia.com.au</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>Jersey Cattle Society of the UK</td><td>🇬🇧 United Kingdom</td><td>secretary@jerseycs.co.uk</td><td>jerseycs.co.uk</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>Danish Jersey</td><td>🇩🇰 Denmark</td><td>info@danishjersey.dk</td><td>danishjersey.dk</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>Jersey Canada</td><td>🇨🇦 Canada</td><td>info@jerseycanada.com</td><td>jerseycanada.com</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>SA Jersey Breeders Society</td><td>🇿🇦 South Africa</td><td>admin@jerseysa.co.za</td><td>jerseysa.co.za</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>ABCJ — Associação Brasileira</td><td>🇧🇷 Brazil</td><td>abcj@jerseydobrasil.com.br</td><td>jerseydobrasil.com.br</td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr><td>Rwanda Dairy Breeders Association</td><td>🇷🇼 Rwanda</td><td>rdba@rdba.rw</td><td>rdba.rw</td><td><span class="badge badge-blue">Associate</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: YOUTH -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-youth" class="page">
+    <div class="hero" style="min-height:360px;">
+      <div class="hero-bg" style="background-image:linear-gradient(160deg,rgba(28,26,20,0.8) 0%,rgba(28,26,20,0.3) 70%),url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1600&q=80');"></div>
+      <div class="hero-content" style="padding:56px;">
+        <div class="hero-eyebrow">Youth Development</div>
+        <h1 class="hero-title" style="font-size:clamp(36px,4vw,60px);">Inspiring Tomorrow's <strong>Jersey Leaders</strong></h1>
+        <p class="hero-desc">Our youth programmes connect the next generation of dairy farmers and breeders with the global Jersey community.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="card-grid card-grid-3">
+        <div class="card"><div class="card-body"><div style="font-size:36px;margin-bottom:14px;">🏆</div><div class="card-title">International Youth Judging Competition</div><div class="card-text">Held at the World Jersey Conference, the International Youth Judging Competition brings together young breeders (under 25) from across the globe to demonstrate their knowledge of Jersey conformation, genetics, and breed standards.</div></div></div>
+        <div class="card"><div class="card-body"><div style="font-size:36px;margin-bottom:14px;">✈️</div><div class="card-title">International Exchange Programme</div><div class="card-text">Young farmers exchange placements with member-country host farms for 4–12 weeks, gaining hands-on experience with Jersey management practices in different countries and climates.</div></div></div>
+        <div class="card"><div class="card-body"><div style="font-size:36px;margin-bottom:14px;">🎓</div><div class="card-title">WJCB Youth Scholarship</div><div class="card-text">Annual scholarships of up to US$5,000 are awarded to outstanding young Jersey enthusiasts to pursue dairy-related education, research, or professional development internationally.</div></div></div>
+      </div>
+    </div>
+    <div class="gold-banner">
+      <div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;">
+        <div>
+          <h2 class="section-title">Apply for the 2025 Youth Programme</h2>
+          <p style="font-size:15px;color:var(--brown);max-width:500px;line-height:1.7;">Applications are open for the 2025–26 youth scholarship, judging competition, and international exchange programme. Deadline: 31 January 2025.</p>
+        </div>
+        <button class="btn btn-white" onclick="showPage('contact')">Apply Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: ADVOCACY -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-advocacy" class="page">
+    <div class="section">
+      <div class="tag">Policy & Advocacy</div>
+      <h2 class="section-title">Industry <em>Representation</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle">The WJCB actively represents the Jersey breed in international agricultural policy discussions, ensuring that the breed's sustainability advantages are recognised in global food system strategies.</p>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:48px;">
+        <div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:20px;">Our Advocacy Priorities</h3>
+          <div class="card-grid card-grid-2">
+            <div class="card"><div class="card-body"><div class="card-title" style="font-size:18px;">Climate Smart Agriculture</div><div class="card-text">Advocating for recognition of the Jersey breed in carbon-reduction agricultural policies at national and international level, including UNFCCC processes.</div></div></div>
+            <div class="card"><div class="card-body"><div class="card-title" style="font-size:18px;">Breed Genetic Diversity</div><div class="card-text">Ensuring that international agricultural biodiversity programmes value and protect the Jersey breed's unique genetic heritage.</div></div></div>
+            <div class="card"><div class="card-body"><div class="card-title" style="font-size:18px;">Trade & Market Access</div><div class="card-text">Supporting member organisations in navigating international trade regulations affecting Jersey cattle, germplasm, and dairy products.</div></div></div>
+            <div class="card"><div class="card-body"><div class="card-title" style="font-size:18px;">Animal Welfare Standards</div><div class="card-text">Promoting international best practice in Jersey cattle welfare and supporting members in meeting evolving welfare requirements.</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div style="background:var(--charcoal);padding:28px;border-radius:4px;color:white;">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:16px;">International Partners</h3>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--mid-gray);">
+              <div>🌐 Food and Agriculture Organization (FAO)</div>
+              <div>🥛 International Dairy Federation (IDF)</div>
+              <div>🌿 Global Dairy Platform</div>
+              <div>🐄 Interbull Centre</div>
+              <div>📊 ICAR — International Committee for Animal Recording</div>
+              <div>🌍 African Dairy Genetics Institute</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: AWARDS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-awards" class="page">
+    <div class="section" style="background:linear-gradient(135deg,var(--gold-deep),var(--gold));">
+      <div class="tag" style="background:rgba(255,255,255,0.2);color:var(--charcoal);">Recognition</div>
+      <h2 class="section-title">Awards &amp; <em>Recognition</em></h2>
+      <div class="gold-line"></div>
+      <p style="font-size:15px;color:var(--brown);max-width:600px;line-height:1.75;margin-bottom:40px;">The WJCB presents annual awards recognising outstanding contribution to Jersey cattle breeding, science, youth development, and industry leadership across the global membership.</p>
+      <div class="card-grid card-grid-3">
+        <div style="background:var(--white);padding:28px;border-radius:4px;">
+          <div style="font-size:40px;margin-bottom:14px;">🥇</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:10px;">WJCB Breeder of the Year</h3>
+          <p style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Recognising exceptional achievement in Jersey cattle breeding, genetics, and herd management by an individual breeder or breeding enterprise.</p>
+        </div>
+        <div style="background:var(--white);padding:28px;border-radius:4px;">
+          <div style="font-size:40px;margin-bottom:14px;">🔬</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:10px;">Research Excellence Award</h3>
+          <p style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Awarded to scientists or research institutions for outstanding contributions to knowledge about the Jersey breed in genetics, nutrition, sustainability, or animal health.</p>
+        </div>
+        <div style="background:var(--white);padding:28px;border-radius:4px;">
+          <div style="font-size:40px;margin-bottom:14px;">🌟</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:10px;">Lifetime Service Award</h3>
+          <p style="font-size:13px;color:var(--warm-gray);line-height:1.65;">The WJCB's highest honour, presented to individuals who have made an extraordinary and sustained contribution to the Jersey breed and the global organisation over many years.</p>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:28px;">Recent Award Recipients</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Year</th><th>Award</th><th>Recipient</th><th>Country</th></tr></thead>
+          <tbody>
+            <tr><td>2024</td><td>Breeder of the Year</td><td>Lyndale Jerseys — Walker Family</td><td>🇳🇿 New Zealand</td></tr>
+            <tr><td>2024</td><td>Research Excellence</td><td>Prof. Anne Schmidt — Copenhagen University</td><td>🇩🇰 Denmark</td></tr>
+            <tr><td>2024</td><td>Youth Award</td><td>Emma Fitzgerald (22)</td><td>🇮🇪 Ireland</td></tr>
+            <tr><td>2023</td><td>Lifetime Service</td><td>Dr. Robert Cummins</td><td>🇺🇸 USA</td></tr>
+            <tr><td>2023</td><td>Breeder of the Year</td><td>Buckland Farm — J.P. Harrison</td><td>🇬🇧 United Kingdom</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: SHOWS & EVENTS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-shows" class="page">
+    <div class="section">
+      <div class="tag">Events & Shows</div>
+      <h2 class="section-title">Shows &amp; <em>Events</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle">From the triennial World Conference to national shows and regional symposia, the WJCB calendar connects Jersey enthusiasts worldwide throughout the year.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="event-card">
+          <div class="event-date-block" style="min-width:90px;"><div class="ev-day">14–18</div><div class="ev-mon">Mar 2025</div></div>
+          <div class="event-info">
+            <div class="event-title">🌟 World Jersey Conference 2025</div>
+            <div class="event-location">📍 Christchurch, New Zealand · Triennial Flagship Event</div>
+            <p style="font-size:13px;color:var(--warm-gray);margin-top:8px;line-height:1.65;">The premier global event for Jersey breeders, scientists, and industry leaders. Features the General Assembly, trade exhibition, farm tours, youth judging competition, and the WJCB Annual Awards Dinner.</p>
+            <div class="event-tags" style="margin-top:10px;"><span class="badge badge-gold">Conference</span><span class="badge badge-blue">International</span><span class="badge badge-green">Open Registration</span></div>
+          </div>
+          <div style="padding:20px;display:flex;align-items:center;"><button class="btn btn-primary">Register Now</button></div>
+        </div>
+        <div class="event-card">
+          <div class="event-date-block" style="min-width:90px;"><div class="ev-day">22–24</div><div class="ev-mon">May 2025</div></div>
+          <div class="event-info">
+            <div class="event-title">European Jersey Breeders Symposium</div>
+            <div class="event-location">📍 Copenhagen, Denmark</div>
+            <div class="event-tags" style="margin-top:8px;"><span class="badge badge-gold">Symposium</span><span class="badge badge-green">Europe</span></div>
+          </div>
+          <div style="padding:20px;display:flex;align-items:center;"><button class="btn btn-outline">Learn More</button></div>
+        </div>
+        <div class="event-card">
+          <div class="event-date-block" style="min-width:90px;"><div class="ev-day">5–7</div><div class="ev-mon">Jul 2025</div></div>
+          <div class="event-info">
+            <div class="event-title">Africa & Indian Ocean Jersey Forum</div>
+            <div class="event-location">📍 Nairobi, Kenya</div>
+            <div class="event-tags" style="margin-top:8px;"><span class="badge badge-gold">Forum</span><span class="badge badge-blue">Africa</span></div>
+          </div>
+          <div style="padding:20px;display:flex;align-items:center;"><button class="btn btn-outline">Learn More</button></div>
+        </div>
+        <div class="event-card">
+          <div class="event-date-block" style="min-width:90px;"><div class="ev-day">8–10</div><div class="ev-mon">Aug 2025</div></div>
+          <div class="event-info">
+            <div class="event-title">International Youth Judging Competition</div>
+            <div class="event-location">📍 Jersey, Channel Islands, UK</div>
+            <div class="event-tags" style="margin-top:8px;"><span class="badge badge-gold">Youth</span><span class="badge badge-blue">Competition</span></div>
+          </div>
+          <div style="padding:20px;display:flex;align-items:center;"><button class="btn btn-outline" onclick="showPage('youth')">Youth Programme</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: NEWS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-news" class="page">
+    <div class="section">
+      <div class="tag">News & Media</div>
+      <h2 class="section-title">Latest <em>News</em></h2>
+      <div class="gold-line"></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:48px;">
+        <div>
+          <div class="news-item">
+            <div class="news-date"><div class="day">14</div><div class="month">Nov 2025</div></div>
+            <div class="news-body"><div class="news-title">Jersey Genomics Programme Expands to 12 New Nations</div><div class="news-excerpt">The global genomic evaluation programme for Jersey cattle has been extended to 12 additional member nations, improving genetic accuracy for breeders worldwide and enabling more precise selection decisions in emerging Jersey markets.</div></div>
+          </div>
+          <div class="news-item">
+            <div class="news-date"><div class="day">02</div><div class="month">Oct 2025</div></div>
+            <div class="news-body"><div class="news-title">World Jersey Conference 2025 Announced — Christchurch, New Zealand</div><div class="news-excerpt">Registration is now open for the triennial World Jersey Conference, to be held in Christchurch from 14–18 March 2025. The event will feature the General Assembly, trade show, farm tours across the South Island, and the International Youth Judging Competition.</div></div>
+          </div>
+          <div class="news-item">
+            <div class="news-date"><div class="day">18</div><div class="month">Sep 2025</div></div>
+            <div class="news-body"><div class="news-title">New Study Confirms Jersey's Superior Climate Efficiency</div><div class="news-excerpt">A landmark international study published in Environmental Science & Policy confirms Jersey cattle produce significantly less methane per litre of milk than any other major dairy breed — a 24% reduction per kg of milk solids compared to Holstein-Friesian.</div></div>
+          </div>
+          <div class="news-item">
+            <div class="news-date"><div class="day">05</div><div class="month">Aug 2025</div></div>
+            <div class="news-body"><div class="news-title">WJCB Welcomes Rwanda as Newest Associate Member</div><div class="news-excerpt">The Rwanda Dairy Breeders Association has been welcomed as the WJCB's newest associate member, reflecting the growing interest in Jersey cattle across East Africa.</div></div>
+          </div>
+          <div class="news-item">
+            <div class="news-date"><div class="day">12</div><div class="month">Jun 2025</div></div>
+            <div class="news-body"><div class="news-title">Youth Scholarship Recipients 2025 Announced</div><div class="news-excerpt">Three outstanding young Jersey enthusiasts have been awarded WJCB Youth Scholarships for 2025, enabling them to undertake study and farm exchange programmes in New Zealand, Denmark, and the United States respectively.</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="background:var(--cream);padding:28px;border-radius:4px;margin-bottom:24px;">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:16px;">Media Enquiries</h3>
+            <p style="font-size:13px;color:var(--warm-gray);line-height:1.65;margin-bottom:16px;">For press inquiries, interview requests, or media resources, please contact our Communications Office.</p>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showPage('contact')">Contact Press Office</button>
+          </div>
+          <div style="background:var(--cream);padding:28px;border-radius:4px;">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:16px;">Newsletter Signup</h3>
+            <p style="font-size:13px;color:var(--warm-gray);line-height:1.65;margin-bottom:16px;">Receive the WJCB quarterly newsletter directly to your inbox.</p>
+            <div class="form-group" style="margin-bottom:10px;"><input type="email" placeholder="your@email.com"></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: PUBLICATIONS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-publications" class="page">
+    <div class="section">
+      <div class="tag">Library</div>
+      <h2 class="section-title">Publications &amp; <em>Resources</em></h2>
+      <div class="gold-line"></div>
+      <div class="card-grid card-grid-2">
+        <div class="resource-card"><div class="resource-icon">📘</div><div><div class="resource-title">WJCB Annual Report 2024</div><div class="resource-meta">PDF · 48 pages · English / French / Spanish</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📗</div><div><div class="resource-title">World Jersey Breed Standard — 6th Edition (2024)</div><div class="resource-meta">PDF · Official breed classification & standards</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📙</div><div><div class="resource-title">Jersey Sustainability White Paper (2023)</div><div class="resource-meta">PDF · 32 pages · Environmental case for the Jersey breed</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📒</div><div><div class="resource-title">International Genomic Guidelines for Jersey (2024)</div><div class="resource-meta">PDF · Technical guidance for national evaluation bodies</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📔</div><div><div class="resource-title">Jersey Cattle Management Manual</div><div class="resource-meta">PDF · 120 pages · Practical herd management guidance</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📕</div><div><div class="resource-title">Youth Programme Guide 2024–25</div><div class="resource-meta">PDF · Applications, scholarships, judging criteria</div></div></div>
+        <div class="resource-card"><div class="resource-icon">🎙️</div><div><div class="resource-title">World Jersey Conference 2022 — Proceedings</div><div class="resource-meta">PDF · 280 pages · Full conference papers & presentations</div></div></div>
+        <div class="resource-card"><div class="resource-icon">📊</div><div><div class="resource-title">Global Jersey Population Statistics 2024</div><div class="resource-meta">Excel / PDF · Population data by country</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: GALLERY -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-gallery" class="page">
+    <div class="section">
+      <div class="tag">Visual</div>
+      <h2 class="section-title">Photo <em>Gallery</em></h2>
+      <div class="gold-line"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <img src="https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=500&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Jersey">
+        <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=500&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Jersey">
+        <img src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?w=500&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Jersey">
+        <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Milk">
+        <img src="https://images.unsplash.com/photo-1414026682983-5d36ad7f2cb7?w=500&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Farm">
+        <img src="https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=502&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Herd">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Landscape">
+        <img src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?w=503&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Jersey">
+        <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=500&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:4px;" alt="Pattern">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: DATA -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-data" class="page">
+    <div class="section">
+      <div class="tag">Data & Statistics</div>
+      <h2 class="section-title">Global Jersey <em>Statistics</em></h2>
+      <div class="gold-line"></div>
+      <div class="numbers-row" style="margin-bottom:48px;">
+        <div style="text-align:center;padding:28px;background:var(--white);border:1px solid var(--cream);border-radius:4px;"><div class="num-highlight">3.2M</div><div class="num-label">Total Jersey Cows Worldwide</div></div>
+        <div style="text-align:center;padding:28px;background:var(--white);border:1px solid var(--cream);border-radius:4px;"><div class="num-highlight">41</div><div class="num-label">Countries with Recorded Jerseys</div></div>
+        <div style="text-align:center;padding:28px;background:var(--white);border:1px solid var(--cream);border-radius:4px;"><div class="num-highlight">+12%</div><div class="num-label">Population Growth 2020–2024</div></div>
+        <div style="text-align:center;padding:28px;background:var(--white);border:1px solid var(--cream);border-radius:4px;"><div class="num-highlight">8.9%</div><div class="num-label">Share of Global Dairy Cows</div></div>
+      </div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:24px;">Top Jersey Populations by Country (2024)</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Rank</th><th>Country</th><th>Estimated Population</th><th>% of Dairy Herd</th><th>Trend</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>🇺🇸 United States</td><td>1,250,000</td><td>8.6%</td><td>📈 +3%</td></tr>
+            <tr><td>2</td><td>🇳🇿 New Zealand</td><td>840,000</td><td>22.4%</td><td>📈 +5%</td></tr>
+            <tr><td>3</td><td>🇦🇺 Australia</td><td>380,000</td><td>14.2%</td><td>📈 +4%</td></tr>
+            <tr><td>4</td><td>🇩🇰 Denmark</td><td>195,000</td><td>19.8%</td><td>➡️ Stable</td></tr>
+            <tr><td>5</td><td>🇬🇧 United Kingdom</td><td>145,000</td><td>5.4%</td><td>📈 +8%</td></tr>
+            <tr><td>6</td><td>🇧🇷 Brazil</td><td>118,000</td><td>2.1%</td><td>📈 +15%</td></tr>
+            <tr><td>7</td><td>🇨🇦 Canada</td><td>95,000</td><td>6.3%</td><td>➡️ Stable</td></tr>
+            <tr><td>8</td><td>🇿🇦 South Africa</td><td>76,000</td><td>11.8%</td><td>📈 +7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE: CONTACT -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-contact" class="page">
+    <div class="section">
+      <div class="tag">Get in Touch</div>
+      <h2 class="section-title">Contact <em>Us</em></h2>
+      <div class="gold-line"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+        <div>
+          <p style="font-size:15px;color:var(--warm-gray);line-height:1.8;margin-bottom:32px;">The World Jersey Cattle Bureau Secretariat is based in Jersey, Channel Islands. We welcome enquiries from breeders, associations, researchers, media, and anyone interested in the Jersey breed.</p>
+          <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:36px;">
+            <div style="display:flex;gap:16px;align-items:flex-start;">
+              <div style="width:40px;height:40px;background:var(--gold-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;min-width:40px;">📍</div>
+              <div><div style="font-weight:500;margin-bottom:4px;">Secretariat Address</div><div style="font-size:14px;color:var(--warm-gray);line-height:1.65;">World Jersey Cattle Bureau<br>Royal Jersey Agricultural & Horticultural Society<br>Trinity, Jersey JE3 5JP<br>Channel Islands, British Isles</div></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start;">
+              <div style="width:40px;height:40px;background:var(--gold-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;min-width:40px;">✉️</div>
+              <div><div style="font-weight:500;margin-bottom:4px;">Email</div><div style="font-size:14px;color:var(--warm-gray);">secretariat@worldjersey.com<br>media@worldjersey.com</div></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start;">
+              <div style="width:40px;height:40px;background:var(--gold-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;min-width:40px;">📞</div>
+              <div><div style="font-weight:500;margin-bottom:4px;">Telephone</div><div style="font-size:14px;color:var(--warm-gray);">+44 (0) 1534 866525</div></div>
+            </div>
+          </div>
+          <div class="map-placeholder">🗺️</div>
+        </div>
+        <div>
+          <div style="background:var(--cream);padding:36px;border-radius:4px;border:1px solid var(--gold-pale);">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:24px;">Send a Message</h3>
+            <div class="form-grid-2">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="First Name"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+            </div>
+            <div class="form-group"><label>Organisation</label><input type="text" placeholder="Your Organisation"></div>
+            <div class="form-group"><label>Country</label><input type="text" placeholder="Country"></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+            <div class="form-group"><label>Subject</label>
+              <select>
+                <option>General Enquiry</option>
+                <option>Membership</option>
+                <option>Research / Science</option>
+                <option>Media / Press</option>
+                <option>Youth Programme</option>
+                <option>Events & Conference</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Your message..."></textarea></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <div style="background:var(--charcoal);padding:48px;margin-top:0;">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-bottom:12px;">World Jersey Cattle Bureau</div>
+          <p style="font-size:13px;color:var(--warm-gray);line-height:1.75;max-width:280px;">The global voice for the Jersey breed since 1951. Uniting breeders, scientists, and advocates across 40+ nations.</p>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Organisation</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--warm-gray);">
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('about')">About Us</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('governance')">Governance</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('history')">Our History</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('vision')">Vision & Purpose</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">The Breed</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--warm-gray);">
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('breed')">Breed Profile</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('genetics')">Genetics</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('sustainability')">Sustainability</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('nutrition')">Nutrition</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Connect</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--warm-gray);">
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('news')">News</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('shows')">Events</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('join')">Join</a>
+            <a style="cursor:pointer;color:inherit;" onclick="showPage('contact')">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div style="font-size:12px;color:var(--warm-gray);">© 2025 World Jersey Cattle Bureau. All rights reserved. Registered in Jersey, Channel Islands.</div>
+        <div style="display:flex;gap:16px;font-size:12px;color:var(--warm-gray);">
+          <a style="cursor:pointer;color:inherit;">Privacy Policy</a>
+          <a style="cursor:pointer;color:inherit;">Terms of Use</a>
+          <a style="cursor:pointer;color:inherit;">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end #main -->
+
+<script>
+  const pageNames = {
+    home: 'Home',
+    about: 'About Us',
+    vision: 'Purpose & Vision',
+    history: 'Our History',
+    governance: 'Governance',
+    breed: 'Breed Profile',
+    genetics: 'Genetics & Science',
+    sustainability: 'Sustainability',
+    nutrition: 'Nutrition & Milk',
+    research: 'Research Hub',
+    membership: 'Member Nations',
+    join: 'Become a Member',
+    directory: 'Member Directory',
+    youth: 'Youth Development',
+    advocacy: 'Advocacy',
+    awards: 'Awards & Recognition',
+    shows: 'Shows & Events',
+    news: 'News & Media',
+    publications: 'Publications',
+    gallery: 'Photo Gallery',
+    data: 'Statistics & Data',
+    contact: 'Contact Us',
+  };
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const page = document.getElementById('page-' + id);
+    if (page) { page.classList.add('active'); page.scrollIntoView({behavior:'smooth', block:'nearest'}); window.scrollTo(0,0); }
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) n.classList.add('active');
+    });
+    document.getElementById('breadcrumb-text').textContent = pageNames[id] || id;
+    closeSidebar();
+  }
+
+  function toggleAccordion(el) {
+    const item = el.closest('.accordion-item');
+    item.classList.toggle('open');
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('show');
+  }
+
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+</script>
+</body>
+</html>
